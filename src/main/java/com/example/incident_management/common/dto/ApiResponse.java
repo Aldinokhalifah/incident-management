@@ -1,4 +1,4 @@
-package com.example.incident_management.project.dto;
+package com.example.incident_management.common.dto;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;

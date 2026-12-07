@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import com.example.incident_management.project.dto.ApiResponse;
+import com.example.incident_management.common.dto.ApiResponse;
 import com.example.incident_management.project.dto.ProjectResponse;
 
 @RestController

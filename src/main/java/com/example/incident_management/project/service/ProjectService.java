@@ -54,14 +54,14 @@ public class ProjectService {
 
     public ProjectResponse getProjectById(UUID id) {
         Project project = projectRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Project tidak ditemukan!"));
+            .orElseThrow(() -> new RuntimeException("Project not found!"));
 
         return toResponse(project);
     }
 
     public ProjectResponse updateProject(UUID id, CreateProjectRequest request) {
         Project project = projectRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Project tidak ditemukan!"));
+            .orElseThrow(() -> new RuntimeException("Project not found!"));
 
         project.setName(request.getName());
         project.setDescription(request.getDescription());
@@ -75,7 +75,7 @@ public class ProjectService {
 
     public void deleteProject(UUID id) {
         Project project = projectRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Project tidak ditemukan!"));
+            .orElseThrow(() -> new RuntimeException("Project not found!"));
 
         projectRepository.delete(project);
     }

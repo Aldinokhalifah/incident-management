@@ -7,10 +7,10 @@ import lombok.Data;
 
 @Data @NoArgsConstructor
 public class CreateProjectRequest {
-    @NotBlank(message="Nama wajib diisi")
-    @Size(max = 256, message = "Nama maksimal 256 karakter")
+    @NotBlank(message="Name is required")
+    @Size(max = 256, message = "Name must not exceed 256 characters")
     private String name;
 
-    @NotBlank(message="Deskripsi wajib diisi")
+    @NotBlank(message="Description is required")
     private String description;
 }
