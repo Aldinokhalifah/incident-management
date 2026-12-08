@@ -27,7 +27,7 @@ public class ProjectController {
         return ResponseEntity.status(HttpStatus.CREATED).body(
                 ApiResponse.<ProjectResponse>builder()
                         .success(true)
-                        .message("Project berhasil dibuat!")
+                        .message("Project created successfully!")
                         .data(project)
                         .build()
         );
@@ -40,7 +40,7 @@ public class ProjectController {
         return ResponseEntity.ok(
                 ApiResponse.<List<ProjectResponse>>builder()
                         .success(true)
-                        .message("Daftar project berhasil diambil!")
+                        .message("Projects retrieved successfully!")
                         .data(projects)
                         .build()
         );
@@ -53,7 +53,7 @@ public class ProjectController {
         return ResponseEntity.ok(
                 ApiResponse.<ProjectResponse>builder()
                         .success(true)
-                        .message("Project berhasil diambil!")
+                        .message("Project retrieved successfully!")
                         .data(project)
                         .build()
         );
@@ -66,7 +66,7 @@ public class ProjectController {
         return ResponseEntity.ok(
                 ApiResponse.<ProjectResponse>builder()
                         .success(true)
-                        .message("Project berhasil diperbarui!")
+                        .message("Project updated successfully!")
                         .data(project)
                         .build()
         );
@@ -79,7 +79,7 @@ public class ProjectController {
         return ResponseEntity.ok(
                 ApiResponse.<Void>builder()
                         .success(true)
-                        .message("Project berhasil dihapus!")
+                        .message("Project deleted successfully!")
                         .build()
         );
     }
