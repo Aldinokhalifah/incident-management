@@ -3,8 +3,9 @@ package com.example.incident_management.service.service;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import com.example.incident_management.project.model.Project;
 import com.example.incident_management.project.repository.ProjectRepository;
@@ -52,5 +53,44 @@ public class ServiceManagementService {
         var saved = serviceRepository.save(service);
 
         return toResponse(saved);
+    }
+
+    public List<ServiceResponse> getAllServices() {
+        List<com.example.incident_management.service.model.Service> services = serviceRepository.findAll();
+
+        List<ServiceResponse> responses = services.stream().map(this::toResponse).collect(Collectors.toList());
+
+        return responses;
+    }
+
+    public ServiceResponse getServiceById(UUID id) {
+        com.example.incident_management.service.model.Service service = serviceRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Service not found!"));
+
+        return toResponse(service);
+    }
+
+    public ServiceResponse updateService(UUID id, CreateServiceRequest request) {
+        com.example.incident_management.service.model.Service service = serviceRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Service not found!"));
+
+        Project project = projectRepository.findById(request.getProjectId())
+            .orElseThrow(() -> new RuntimeException("Project not found!"));
+
+        service.setName(request.getName());
+        service.setDescription(request.getDescription());
+        service.setProject(project);
+        service.setUpdatedAt(LocalDateTime.now());
+
+        var saved = serviceRepository.save(service);
+
+        return toResponse(saved);
+    }
+
+    public void deleteService(UUID id) {
+        com.example.incident_management.service.model.Service service = serviceRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Service not found!"));
+
+        serviceRepository.delete(service);
     }
 }
